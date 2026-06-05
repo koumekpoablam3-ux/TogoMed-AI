@@ -1,0 +1,25 @@
+# =============================================================================
+# TogoMed AI — Docker Compose Configuration
+# =============================================================================
+# Usage:
+#   docker-compose up --build    # Build and start
+#   docker-compose up -d        # Start in detached mode
+#   docker-compose down         # Stop all services
+# =============================================================================
+
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: togomed-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:./db/dev.db
+    volumes:
+      - ./db:/app/db
+    restart: unless-stopped

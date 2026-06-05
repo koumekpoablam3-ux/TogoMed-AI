@@ -1,0 +1,84 @@
+# =============================================================================
+# TogoMed AI — Docker Ignore
+# =============================================================================
+# Files and directories listed here will NOT be included in the Docker context.
+# This keeps the build context small and speeds up image creation.
+# =============================================================================
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Next.js
+.next
+out
+
+# Production
+build
+dist
+
+# Testing
+coverage
+
+# Misc
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun-debug.log*
+dev.log
+server.log
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files (never ship secrets)
+.env
+.env*.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Docker
+Dockerfile
+Dockerfile.fastapi
+docker-compose.yml
+.dockerignore
+
+# Database (local dev only)
+db/
+*.db
+*.db-journal
+
+# Backend (separate container)
+backend/
+
+# Screenshots and downloads
+screenshot-*.png
+download/
+
+# Agent context
+agent-ctx/
+worklog.md
+
+# Prisma migrations (re-run during build)
+prisma/migrations/
+
+# Public assets that change often
+public/*.png
+!public/logo.png
+!public/logo.svg
